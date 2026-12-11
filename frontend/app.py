@@ -8,7 +8,10 @@ user_input = st.text_area("Type your message here...")
 
 if st.button("Send"):
     if user_input:
-        res = requests.post("http://backend:8000/chat", json={"message": user_input})
+        res = requests.post(
+    "https://ai-chatbot-8zk9.onrender.com/chat",
+    json={"message": user_input}
+)
         
         if res.status_code == 200:
             ai_response = res.json()["response"]
