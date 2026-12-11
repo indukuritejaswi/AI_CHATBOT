@@ -8,10 +8,15 @@ user_input = st.text_area("Type your message here...")
 
 if st.button("Send"):
     if user_input:
-        res = requests.post("http://localhost:8000/chat", json={"message": user_input})
+        res = requests.post("http://backend:8000/chat", json={"message": user_input})
         
-        with st.chat_message("assistant"):
-            st.write(res.json()["response"])
+        if res.status_code == 200:
+            ai_response = res.json()["response"]
+
+            with st.chat_message("assistant"):
+                st.markdown(ai_response)
+        else:
+            st.error("Something went wrong. Please try again.")
 
 
         
